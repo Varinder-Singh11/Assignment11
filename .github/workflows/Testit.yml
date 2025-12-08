@@ -1,0 +1,33 @@
+name: TESTING THE FILES 
+
+on:
+  push:
+  
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: CHECKING THE REPO 
+        uses: actions/checkout@v4
+
+      - name: INSTALLING PYTHON 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: TESTING THE TEST CASE 1 (FINDING THE LOWEST NUMBER)
+        run: |
+          python3 find_lowest_number.py TestRuns/test1_input.txt output1.txt
+          diff output1.txt TestRuns/test1_expected.txt
+
+      - name: TESTING THE TEST CASE 2 (FINDING THE ONLY NUMBER)
+        run: |
+          python3 find_lowest_number.py TestRuns/test2_input.txt output2.txt
+          diff output2.txt TestRuns/test2_expected.txt
+
+      - name: TESTING THE WORKFLOW ON EMPTY FILE
+        run: |
+          python3 find_lowest_number.py TestRuns/test3_input.txt output3.txt
+          diff output3.txt TestRuns/test3_expected.txt
